@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rudra Banerjee, AI Engineer</title>
+<meta name="description" content="Rudra Banerjee, AI Engineer. Agents, RAG pipelines and real-time voice, each tested against a baseline.">
+<meta name="theme-color" content="#08080a">
+<meta property="og:title" content="Rudra Banerjee, AI Engineer">
+<meta property="og:description" content="I build AI systems, then measure them.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23c8455c'/%3E%3Cstop offset='.55' stop-color='%23f4805a'/%3E%3Cstop offset='1' stop-color='%23feb156'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='800' font-size='15' fill='%2308080a'%3Erb%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: one centered 1160px column, sticky pill nav, sections separated by hairlines */
+  --bg: #08080a; --bg-2: #0d0d10; --card: #15151a; --card-2: #1c1c22; --line: #23232a;
+  --ink: #efe9e5; --ink-2: #b6aca8; --faint: #958b87;
+  --rose: #c8455c; --coral: #f4805a; --amber: #feb156;
+  --grad: linear-gradient(100deg, var(--rose), var(--coral) 55%, var(--amber));
+  --display: 'Bricolage Grotesque', 'Inter Tight', system-ui, sans-serif;
+  --sans: 'Inter Tight', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --wrap: 1160px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; color-scheme: dark; }
+body {
+  margin: 0; color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6;
+  background:
+    radial-gradient(900px 520px at 85% -120px, rgba(244,128,90,.15), transparent 70%),
+    radial-gradient(700px 460px at -10% 8%, rgba(200,69,92,.10), transparent 70%),
+    radial-gradient(600px 400px at 60% 40%, rgba(254,177,86,.04), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+a { color: var(--coral); text-decoration: none; }
+a:hover { color: var(--amber); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+section[id], header[id] { scroll-margin-top: 84px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 40px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 999px; z-index: 50; }
+.skip:focus { left: 12px; }
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 20; background: rgba(8,8,10,.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; max-width: none; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); }
+.brand:hover { color: var(--ink); }
+.mark { width: 30px; height: 30px; border-radius: 8px; background: var(--grad); color: var(--bg); display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 15px; }
+.brand-name { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -.3px; }
+.pills { position: relative; display: grid; grid-template-columns: repeat(5, 104px); gap: 2px; padding: 5px; border-radius: 999px; border: 1px solid #1f1f25; background: rgba(13,13,16,.6); }
+.pill-bg { position: absolute; top: 5px; bottom: 5px; left: 5px; width: 104px; border-radius: 999px; background: var(--card-2); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); transition: transform .45s var(--ease); pointer-events: none; }
+.pills a { position: relative; z-index: 1; padding: 9px 0; border-radius: 999px; text-align: center; font-size: 16px; font-weight: 600; letter-spacing: -.2px; color: #a39a96; transition: color .35s var(--ease); }
+.pills a:hover, .pills a[aria-current="true"] { color: #fff; }
+.nav-right { display: flex; gap: 8px; align-items: center; }
+.icon-btn { width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line); display: grid; place-items: center; color: var(--ink); }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-size: 15px; font-weight: 600; transition: transform .2s var(--ease), background .2s; }
+.btn:hover { transform: translateY(-1px); }
+.btn-light { background: var(--ink); color: var(--bg); }
+.btn-light:hover { color: var(--bg); background: #fff; }
+.btn-dark { background: var(--card); border: 1px solid var(--line); color: var(--ink); }
+.btn-dark:hover { color: var(--ink); border-color: #34343d; }
+.btn-sm { padding: 8px 16px; font-size: 14px; }
+
+/* Hero */
+.hero { display: flex; gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 56px; }
+.hero-copy { flex: 1 1 560px; min-width: 0; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(48px, 6.6vw, 76px); line-height: .95; letter-spacing: -.045em; margin: 0 0 24px; background: linear-gradient(180deg, #fff 30%, #d9cbc4); -webkit-background-clip: text; background-clip: text; color: transparent; text-wrap: balance; }
+.lede { font-size: 18.5px; color: var(--ink-2); margin: 0 0 32px; max-width: 560px; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+.small { font-size: 13px; color: var(--faint); margin: 22px 0 0; }
+.card { border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
+.hero-card { flex: 0 1 400px; min-width: 0; padding: 18px; box-shadow: 0 30px 80px -30px rgba(244,128,90,.25); }
+.card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; font-size: 13px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 999px; background: var(--coral); box-shadow: 0 0 0 4px rgba(244,128,90,.18); margin-right: 8px; }
+.mono { font-family: var(--mono); }
+.term { border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line); padding: 14px; display: flex; flex-direction: column; gap: 10px; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; }
+.term .kv { display: flex; justify-content: space-between; gap: 8px; }
+.term .k { color: var(--ink-2); } .term .v { color: var(--amber); }
+.hr { height: 1px; background: var(--line); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+.chip { font-size: 11.5px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); }
+
+/* Ticker */
+.ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-2); overflow: hidden; padding: 14px 0; }
+.track { display: flex; width: max-content; gap: 40px; font-family: var(--mono); font-size: 13.5px; white-space: nowrap; animation: tick 60s linear infinite; }
+.ticker:hover .track { animation-play-state: paused; }
+.track span b { color: var(--ink); font-weight: 400; margin-right: 10px; }
+.track span { color: var(--faint); }
+.track span::after { content: "◆"; color: var(--coral); margin-left: 40px; }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+/* Sections */
+h2 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 4vw, 45px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 18px; text-wrap: balance; }
+.split { display: flex; gap: 48px; align-items: center; padding-top: 96px; padding-bottom: 96px; }
+.split > :first-child { flex: 1 1 380px; min-width: 0; }
+.split > :last-child { flex: 1 1 520px; min-width: 0; }
+.muted { color: var(--ink-2); }
+.runs { padding: 24px; }
+.runs-nav { display: flex; align-items: center; gap: 6px; }
+.round { width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-2); color: var(--ink); cursor: pointer; font-size: 15px; }
+.round:hover { border-color: #3a3a44; }
+.kicker { font-size: 13px; font-weight: 600; color: var(--coral); margin-bottom: 6px; }
+.run-title { font-family: var(--display); font-size: 24px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 18px; }
+.bars { display: flex; flex-direction: column; gap: 14px; margin: 12px 0 20px; }
+.bar-top { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+.bar-top .mono { font-variant-numeric: tabular-nums; }
+.bar { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 999px; background: #4a4650; width: 0; transition: width .8s var(--ease); }
+.bar i.hi { background: var(--grad); }
+.runs-body { transition: opacity .25s; }
+
+.panel { border-radius: 24px; border: 1px solid var(--line); background: linear-gradient(180deg, var(--card), var(--bg-2)); padding: 48px 40px; }
+.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 36px 0 20px; }
+.step { text-align: left; padding: 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg-2); color: var(--ink); cursor: pointer; font-family: var(--sans); display: flex; flex-direction: column; gap: 6px; min-height: 96px; transition: border-color .3s var(--ease), background .3s var(--ease); }
+.step:hover { border-color: #3a3a44; }
+.step .n { font-family: var(--mono); font-size: 11px; color: var(--faint); }
+.step .t { font-size: 16px; font-weight: 700; }
+.step .s { font-size: 12.5px; color: var(--faint); line-height: 1.4; }
+.step[aria-pressed="true"] { border-color: var(--coral); background: rgba(244,128,90,.08); }
+.step[aria-pressed="true"] .n { color: var(--coral); }
+.step-detail { border-radius: 14px; background: var(--bg); border: 1px solid var(--line); padding: 20px 22px; font-size: 15.5px; margin-bottom: 40px; min-height: 76px; }
+.label { font-size: 13px; font-weight: 600; color: var(--faint); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 14px; }
+.g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.mini { padding: 20px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+.mini h3 { font-size: 16px; margin: 0 0 8px; }
+.mini p { font-size: 14px; line-height: 1.55; color: var(--ink-2); margin: 0; }
+
+.head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; }
+.head-row h2 { margin: 0; }
+.proj { display: flex; gap: 32px; align-items: flex-start; padding: 26px 0; border-top: 1px solid var(--line); color: var(--ink); }
+.proj:hover { color: var(--ink); }
+.proj:hover .arrow { transform: translate(3px, -3px); color: var(--coral); }
+.proj .l { flex: 0 1 420px; min-width: 0; }
+.proj .r { flex: 1 1 400px; min-width: 0; }
+.proj-title { font-family: var(--display); font-size: 24px; font-weight: 700; letter-spacing: -.025em; line-height: 1.15; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tag { font-size: 12.5px; color: var(--faint); margin-top: 6px; }
+.proj p { font-size: 15.5px; color: var(--ink-2); margin: 0 0 10px; }
+.stack { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+.arrow { color: var(--ink-2); font-size: 20px; transition: transform .3s var(--ease), color .3s; }
+
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.principles h3 { font-family: var(--display); font-size: 21px; margin: 14px 0 8px; }
+.principles p { font-size: 15px; color: var(--ink-2); margin: 0; }
+
+.tools div.r { display: flex; gap: 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line); }
+.tools .name { flex: 0 0 200px; font-size: 14px; font-weight: 600; }
+.tools .items { flex: 1 1 auto; font-family: var(--mono); font-size: 13px; line-height: 1.8; color: var(--ink-2); }
+
+.cta { border-radius: 24px; border: 1px solid var(--line); padding: 64px 32px; text-align: center; background: radial-gradient(600px 300px at 50% 0%, rgba(244,128,90,.16), transparent 70%), var(--bg-2); }
+.cta h2 { font-size: clamp(36px, 4.4vw, 48px); margin-bottom: 14px; }
+.cta .row { justify-content: center; }
+
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 28px; padding-bottom: 40px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+footer span { font-size: 13px; color: var(--faint); }
+footer nav { display: flex; gap: 20px; }
+footer nav a { font-size: 13px; color: var(--ink-2); }
+
+.pad { padding-bottom: 96px; }
+
+@media (max-width: 900px) {
+  .wrap { padding: 0 20px; }
+  .pills { display: none; }
+  .hero, .split, .proj, .head-row, .tools div.r { flex-direction: column; align-items: stretch; }
+  .split { gap: 32px; padding-top: 72px; padding-bottom: 72px; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3, .principles { grid-template-columns: 1fr; }
+  .panel { padding: 32px 20px; }
+  .arrow { display: none; }
+  .tools .name { flex-basis: auto; }
+  .proj { gap: 10px; }
+}
+@media (max-width: 420px) {
+  .steps { grid-template-columns: 1fr; }
+  .brand-name { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .track { animation: none; }
+  .pill-bg, .bar i, .step, .btn, .arrow, .runs-body { transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#results">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Rudra Banerjee, home">
+      <span class="mark" aria-hidden="true">rb</span>
+      <span class="brand-name">Rudra Banerjee</span>
+    </a>
+    <nav class="pills" aria-label="Sections">
+      <span class="pill-bg" aria-hidden="true"></span>
+      <a href="#top" data-id="top" aria-current="true">Home</a>
+      <a href="#results" data-id="results">Results</a>
+      <a href="#work" data-id="work">Work</a>
+      <a href="#projects" data-id="projects">Projects</a>
+      <a href="#skills" data-id="skills">Skills</a>
+    </nav>
+    <div class="nav-right">
+      <a class="icon-btn" href="https://github.com/rudra12345678923" aria-label="GitHub" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+      <a class="btn btn-dark btn-sm" href="https://www.linkedin.com/in/rudra-banerjee-714986242" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#f4805a" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <header id="top" class="wrap hero">
+    <div class="hero-copy">
+      <h1>I build AI systems, then measure them.</h1>
+      <p class="lede">AI Engineer at CambrianEdge AI. I work on agents, RAG pipelines and real-time voice, and I test every system against a baseline before I call it done.</p>
+      <div class="row">
+        <a class="btn btn-light" href="#projects">See the projects</a>
+        <a class="btn btn-dark" href="mailto:rb0233451@gmail.com">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f4805a" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Email me
+        </a>
+      </div>
+      <p class="small">B.Tech ECE, LNMIIT Jaipur, graduating May 2027. Python and TypeScript.</p>
+    </div>
+    <aside class="card hero-card" aria-label="Example: AI meeting agent">
+      <div class="card-head"><span><span class="dot" aria-hidden="true"></span><strong>AI meeting agent</strong></span><span class="mono" style="font-size:11px;color:var(--faint)">example request</span></div>
+      <div class="term">
+        <div style="color:var(--faint)">wake phrase heard</div>
+        <div>"Start listening"</div>
+        <div>"Make a short deck from today's discussion and share it with the team"</div>
+        <div class="hr"></div>
+        <div class="kv"><span class="k">task.split</span><span class="v">1 owner</span></div>
+        <div class="kv"><span class="k">generate</span><span class="v">deck (PPT)</span></div>
+        <div class="kv"><span class="k">approval</span><span class="v" style="color:var(--coral)">waiting on assignee</span></div>
+      </div>
+      <div class="chips"><span class="chip">Meeting bot</span><span class="chip">Playwright</span><span class="chip">Speech-to-text</span><span class="chip">Claude</span></div>
+    </aside>
+  </header>
+
+  <!-- Ticker -->
+  <div class="ticker" aria-label="Measured results">
+    <div class="track">
+      <span><b>83.2%</b>top-1 course lookup vs 77.6% TF-IDF</span>
+      <span><b>0.90</b>MRR on 232 queries</span>
+      <span><b>0.93</b>nDCG@5 for mentor matching</span>
+      <span><b>58</b>course forms turned into a knowledge graph</span>
+      <span><b>5</b>LLMs fine-tuned with QLoRA</span>
+      <span><b>139</b>faculty in the matcher</span>
+      <span><b>0.20</b>topic F1 that made me switch to an LLM parser</span>
+      <span><b>15 s</b>QR attendance token rotation</span>
+      <span><b>20+</b>modules in the LNMIIT platform</span>
+      <span aria-hidden="true"><b>83.2%</b>top-1 course lookup vs 77.6% TF-IDF</span>
+      <span aria-hidden="true"><b>0.90</b>MRR on 232 queries</span>
+      <span aria-hidden="true"><b>0.93</b>nDCG@5 for mentor matching</span>
+      <span aria-hidden="true"><b>58</b>course forms turned into a knowledge graph</span>
+      <span aria-hidden="true"><b>5</b>LLMs fine-tuned with QLoRA</span>
+      <span aria-hidden="true"><b>139</b>faculty in the matcher</span>
+      <span aria-hidden="true"><b>0.20</b>topic F1 that made me switch to an LLM parser</span>
+      <span aria-hidden="true"><b>15 s</b>QR attendance token rotation</span>
+      <span aria-hidden="true"><b>20+</b>modules in the LNMIIT platform</span>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <section id="results" class="wrap split">
+    <div>
+      <h2>Every claim gets a number.</h2>
+      <p class="muted" style="margin:0 0 20px;max-width:440px">These come from the evaluation scripts in my B.Tech project. Each run is compared against a baseline, and the weak results stay in.</p>
+      <a href="https://github.com/rudra12345678923/LNMIIT" target="_blank" rel="noopener" style="font-weight:600;font-size:15px">Read the code</a>
+    </div>
+    <div class="card runs">
+      <div class="card-head">
+        <span class="muted"><span class="dot" aria-hidden="true" style="box-shadow:none;width:7px;height:7px"></span>Real runs, LNMIIT platform</span>
+        <div class="runs-nav">
+          <button class="round" type="button" id="prev" aria-label="Previous result">‹</button>
+          <span class="mono muted" id="count" style="font-size:12px;min-width:40px;text-align:center">1 / 3</span>
+          <button class="round" type="button" id="next" aria-label="Next result">›</button>
+        </div>
+      </div>
+      <div class="runs-body" id="run" aria-live="polite">
+        <div class="kicker" id="run-kicker">Course lookup</div>
+        <div class="run-title" id="run-title">232 queries over 58 courses</div>
+        <div style="font-size:12.5px;color:var(--faint)" id="run-metric">top-1 accuracy</div>
+        <div class="bars" id="run-bars"></div>
+        <p style="margin:0;font-size:15px;line-height:1.55" id="run-take">Aliases and fuzzy matching win overall (MRR 0.90). TF-IDF still does better on typos and partial queries, and the test queries were generated, not real.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work" class="wrap pad">
+    <div class="panel">
+      <div class="kicker">AI Engineer, CambrianEdge AI · Jul 2026 to now</div>
+      <h2 style="margin-bottom:14px">A meeting agent that turns talk into action.</h2>
+      <p class="muted" style="margin:0;max-width:640px">It joins video calls on its own, listens for a wake phrase, and turns spoken requests into assigned tasks and generated documents. Pick a stage to see what it does.</p>
+      <div class="steps" role="group" aria-label="Meeting agent stages">
+        <button class="step" type="button" aria-pressed="true" data-i="0"><span class="n">01</span><span class="t">Join</span><span class="s">a headless bot joins</span></button>
+        <button class="step" type="button" aria-pressed="false" data-i="1"><span class="n">02</span><span class="t">Wake</span><span class="s">a wake phrase starts it</span></button>
+        <button class="step" type="button" aria-pressed="false" data-i="2"><span class="n">03</span><span class="t">Transcribe</span><span class="s">real-time speech-to-text</span></button>
+        <button class="step" type="button" aria-pressed="false" data-i="3"><span class="n">04</span><span class="t">Understand</span><span class="s">Claude structures the ask</span></button>
+        <button class="step" type="button" aria-pressed="false" data-i="4"><span class="n">05</span><span class="t">Act</span><span class="s">tasks, decks, PDFs, boards</span></button>
+      </div>
+      <div class="step-detail" id="step-detail" aria-live="polite">A headless-browser bot joins scheduled, repeating or instant meetings from the calendar under the customer’s own name.</div>
+      <div class="label">Also at CambrianEdge</div>
+      <div class="g3">
+        <div class="mini"><h3>Lifecycle email pipeline</h3><p>Event-driven emails, personalized per account, with a human approval step before anything is sent.</p></div>
+        <div class="mini"><h3>Product analytics</h3><p>Audited event tracking and set clear definitions for active and engaged users.</p></div>
+        <div class="mini"><h3>White-label branding</h3><p>Customers see their own brand across the product instead of ours.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="wrap pad">
+    <div class="head-row">
+      <h2>Projects</h2>
+      <a href="https://github.com/rudra12345678923" target="_blank" rel="noopener" style="font-weight:600;font-size:15px">All repos on GitHub</a>
+    </div>
+    <a class="proj" href="https://github.com/rudra12345678923/LNMIIT" target="_blank" rel="noopener">
+      <div class="l"><div class="proj-title">LNMIIT Academic Platform</div><div class="tag">B.Tech project · prototype</div></div>
+      <div class="r"><p>Course chatbot over a knowledge graph of 58 real course forms, NBA/NAAC accreditation reports, rotating-QR attendance with an early-warning score, a faculty-mentor matcher and an AI tutor.</p><div class="stack">Next.js · TypeScript · Claude API · Zod · d3-force</div></div>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="proj" href="https://github.com/rudra12345678923" target="_blank" rel="noopener">
+      <div class="l"><div class="proj-title">Corrective RAG Chatbot</div><div class="tag">CRAG-MASTRA</div></div>
+      <div class="r"><p>A four-stage pipeline that checks its own retrieval and corrects it, with hybrid search, re-ranking and persistent memory per user.</p><div class="stack">Node.js · Mastra · Upstash Vector</div></div>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="proj" href="https://github.com/rudra12345678923" target="_blank" rel="noopener">
+      <div class="l"><div class="proj-title">MediJury</div><div class="tag">Medical QA ensemble</div></div>
+      <div class="r"><p>Five models (Phi-3.5, Gemma 2, Llama 3.2, Qwen2.5, Mistral 7B) fine-tuned with QLoRA on MedMCQA, built to answer medical questions as a jury.</p><div class="stack">QLoRA · MedMCQA · open-weight LLMs</div></div>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="proj" href="https://github.com/rudra12345678923" target="_blank" rel="noopener">
+      <div class="l"><div class="proj-title">Agentic Blog Writer</div><div class="tag">Multi-agent system</div></div>
+      <div class="r"><p>An orchestrator plans the post, fans out parallel worker agents that research with Tavily, and a reducer assembles schema-checked sections.</p><div class="stack">LangGraph · Send API · Tavily · Zod · Streamlit</div></div>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="proj" href="https://github.com/rudra12345678923" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line)">
+      <div class="l"><div class="proj-title">LLM Skill Platform</div><div class="tag">In progress</div></div>
+      <div class="r"><p>Lets users create their own LLM skills, and groups overlapping ones under a canonical skill so routing stays clean at 100+ skills.</p><div class="stack">Agent skills · routing · deduplication</div></div>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </section>
+
+  <!-- Principles -->
+  <section class="wrap pad" aria-label="How I work">
+    <div class="principles">
+      <div>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f4805a" stroke-width="1.6" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <h3>Baselines, not vibes</h3>
+        <p>I compare against TF-IDF, BM25 and exact match, and I write down where the baseline still wins.</p>
+      </div>
+      <div>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f4805a" stroke-width="1.6" aria-hidden="true"><path d="M12 3 4 7v6c0 4 3.5 7 8 8 4.5-1 8-4 8-8V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <h3>Every AI feature has a fallback</h3>
+        <p>Rule-based paths keep things working without an API key, so a demo never breaks and costs stay in check.</p>
+      </div>
+      <div>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f4805a" stroke-width="1.6" aria-hidden="true"><path d="M8 4H5v16h3M16 4h3v16h-3"/><path d="M9 12h6"/></svg>
+        <h3>Structured, not parsed</h3>
+        <p>LLM output is validated against Zod schemas, so the app never has to guess at free text.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="wrap pad tools">
+    <h2 style="margin-bottom:28px">Toolbox</h2>
+    <div class="r"><div class="name">Agents and RAG</div><div class="items">LangGraph · LangChain · Mastra · MCP · hybrid search · re-ranking · GraphRAG · vector DBs (Pinecone, Qdrant, pgvector, Upstash)</div></div>
+    <div class="r"><div class="name">Models</div><div class="items">Claude · OpenAI · Gemini · fine-tuning (LoRA, QLoRA) · quantization · vLLM · Ollama · structured outputs</div></div>
+    <div class="r"><div class="name">Evaluation</div><div class="items">promptfoo · DeepEval · Ragas · LangSmith · Langfuse · MRR · nDCG · baselines</div></div>
+    <div class="r"><div class="name">Speech</div><div class="items">Whisper · Deepgram · ElevenLabs Scribe · Sarvam · WebSocket streaming</div></div>
+    <div class="r"><div class="name">Engineering</div><div class="items">Python · TypeScript · Next.js · React · Node.js · GraphQL · MongoDB · PostgreSQL · Docker · Playwright · Jest</div></div>
+    <div class="r" style="border-bottom:1px solid var(--line)"><div class="name">Growth data</div><div class="items">PostHog · Customer.io · event pipelines</div></div>
+  </section>
+
+  <!-- CTA -->
+  <section class="wrap" style="padding-bottom:80px">
+    <div class="cta">
+      <h2>Hiring for AI engineering?</h2>
+      <p class="muted" style="margin:0 0 28px">I reply to every email. Jaipur, India, open to remote.</p>
+      <div class="row">
+        <a class="btn btn-light" href="mailto:rb0233451@gmail.com">rb0233451@gmail.com</a>
+        <a class="btn btn-dark" href="tel:+918233275006">+91 82332 75006</a>
+        <a class="btn btn-dark" href="https://www.linkedin.com/in/rudra-banerjee-714986242" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Rudra Banerjee · B.Tech ECE, LNMIIT · Fest Head, Vivacity</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/rudra12345678923" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/rudra-banerjee-714986242" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:rb0233451@gmail.com">Email</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Nav: sliding pill + scroll spy
+  var links = Array.prototype.slice.call(document.querySelectorAll('.pills a'));
+  var pill = document.querySelector('.pill-bg');
+  var ids = links.map(function (a) { return a.dataset.id; });
+  var lockUntil = 0;
+  function setActive(id) {
+    var i = ids.indexOf(id); if (i < 0) return;
+    links.forEach(function (a, k) { if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (pill) pill.style.transform = 'translateX(' + (i * 106) + 'px)';
+  }
+  links.forEach(function (a) {
+    a.addEventListener('click', function () { lockUntil = Date.now() + 900; setActive(a.dataset.id); });
+  });
+  var sections = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  function spy() {
+    if (Date.now() < lockUntil) return;
+    var cur = 'top';
+    sections.forEach(function (s) { if (s.getBoundingClientRect().top <= 120) cur = s.id; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = ids[ids.length - 1];
+    setActive(cur);
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+
+  // Results slideshow
+  var runs = [
+    { kicker: 'Course lookup', title: '232 queries over 58 courses', metric: 'top-1 accuracy', max: 100,
+      bars: [['My lookup engine', 83.2, '83.2%'], ['TF-IDF', 77.6, '77.6%'], ['Exact match', 46.6, '46.6%']],
+      take: 'Aliases and fuzzy matching win overall (MRR 0.90). TF-IDF still does better on typos and partial queries, and the test queries were generated, not real.' },
+    { kicker: 'Mentor matching', title: '21 research interests, 139 faculty', metric: 'nDCG@5', max: 1,
+      bars: [['Interest matcher', 0.93, '0.93'], ['BM25', 0.88, '0.88'], ['Exact phrase', 0.75, '0.75']],
+      take: 'Interest matching ranks the right faculty higher than keyword search. Labels came from one annotator.' },
+    { kicker: 'A result I kept', title: 'Rule-based course-form parser', metric: 'topic F1 and PDFs parsed', max: 1, allHi: true,
+      bars: [['Topic F1', 0.2, '0.20'], ['PDFs parsed', 56 / 58, '56 / 58']],
+      take: 'Forms write the same fields in many layouts. This number is why extraction moved to Claude with a strict schema, with the rules kept as a fallback.' }
+  ];
+  var r = 0;
+  var el = function (id) { return document.getElementById(id); };
+  function renderRun() {
+    var d = runs[r];
+    el('run-kicker').textContent = d.kicker;
+    el('run-title').textContent = d.title;
+    el('run-metric').textContent = d.metric;
+    el('run-take').textContent = d.take;
+    el('count').textContent = (r + 1) + ' / ' + runs.length;
+    var box = el('run-bars'); box.innerHTML = '';
+    var fills = [];
+    d.bars.forEach(function (b, k) {
+      var row = document.createElement('div');
+      var top = document.createElement('div'); top.className = 'bar-top';
+      var n = document.createElement('span'); n.textContent = b[0];
+      var v = document.createElement('span'); v.className = 'mono'; v.textContent = b[2];
+      top.appendChild(n); top.appendChild(v);
+      var bar = document.createElement('div'); bar.className = 'bar';
+      var fill = document.createElement('i'); if (k === 0 || d.allHi) fill.className = 'hi';
+      bar.appendChild(fill); row.appendChild(top); row.appendChild(bar); box.appendChild(row);
+      fills.push([fill, (b[1] / d.max * 100).toFixed(1) + '%']);
+    });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { fills.forEach(function (f) { f[0].style.width = f[1]; }); }); });
+  }
+  el('prev').addEventListener('click', function () { r = (r + runs.length - 1) % runs.length; renderRun(); });
+  el('next').addEventListener('click', function () { r = (r + 1) % runs.length; renderRun(); });
+  renderRun();
+
+  // Meeting agent stages
+  var details = [
+    'A headless-browser bot joins scheduled, repeating or instant meetings from the calendar under the customer’s own name.',
+    'Live meeting audio streams over WebSockets. The wake phrase starts listening, and each pause ends one spoken request. Live captions identify the speaker and act as a backup.',
+    'Interchangeable speech-to-text providers sit behind one interface, with custom vocabulary boosting and support for Hindi and English mixed speech.',
+    'Claude splits tasks per person, fixes misheard words from context and removes repeated requests before anything is created.',
+    'Tasks follow role-based permissions, and AI-drafted tasks go to the assignee for approval. The agent can also start generating decks, PDFs and whiteboards.'
+  ];
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  steps.forEach(function (b) {
+    b.addEventListener('click', function () {
+      steps.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      el('step-detail').textContent = details[+b.dataset.i];
+    });
+  });
+})();
+</script>
+</body>
+</html>
